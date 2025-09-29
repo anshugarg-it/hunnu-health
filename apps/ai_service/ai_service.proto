@@ -1,0 +1,49 @@
+syntax = "proto3";
+package ai_service;
+
+service AIService {
+    rpc Predict(PredictRequest) returns (PredictResponse);
+    rpc BatchPredict(BatchPredictRequest) returns (BatchPredictResponse);
+    rpc GetModelInfo(ModelInfoRequest) returns (ModelInfoResponse);
+    rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message PredictRequest {
+    string model_id = 1;
+    repeated float input_data = 2;
+    map<string, string> metadata = 3;
+}
+
+message PredictResponse {
+    repeated float predictions = 1;
+    float confidence = 2;
+    string model_version = 3;
+    bool from_cache = 4;
+}
+
+message BatchPredictRequest {
+    string model_id = 1;
+    repeated PredictRequest requests = 2;
+}
+
+message BatchPredictResponse {
+    repeated PredictResponse responses = 1;
+}
+
+message ModelInfoRequest {
+    string model_id = 1;
+}
+
+message ModelInfoResponse {
+    string model_id = 1;
+    string version = 2;
+    string description = 3;
+    repeated string input_features = 4;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+    bool healthy = 1;
+    string status = 2;
+}
